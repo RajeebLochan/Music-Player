@@ -22,6 +22,8 @@ let Playing_song = false;
 
 //create a audio Element
 let track = document.createElement('audio');
+// start at the volume the slider shows (90)
+track.volume = recent_volume.value / 100;
 
 
 //All songs list
@@ -143,7 +145,7 @@ function previous_song(){
 		playsong();
 
 	}else{
-		index_no = All_song.length;
+		index_no = All_song.length - 1;
 		load_track(index_no);
 		playsong();
 	}
@@ -187,8 +189,10 @@ function range_slider(){
        // function will run when the song is over
        if(track.ended){
        	 play.innerHTML = '<i class="fa fa-play" aria-hidden="true"></i>';
+       	 Playing_song = false;
            if(autoplay==1){
-		       index_no += 1;
+		       // wrap to the first song after the last one
+		       index_no = (index_no + 1) % All_song.length;
 		       load_track(index_no);
 		       playsong();
            }
